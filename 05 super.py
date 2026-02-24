@@ -1,0 +1,33 @@
+# The super() function is used in a child class to call methods that belong to the parent class.
+class Shape:
+    def __init__(self, color, is_filled) -> None:
+        self.color = color
+        self.is_filled = is_filled
+
+    def describe(self):
+        return f"The shape is {self.color} and {"filled" if self.is_filled else "not filled"}"
+
+class Circle(Shape):
+    def __init__(self, color, is_filled, radius):
+        super().__init__(color, is_filled)
+        self.radius = radius
+
+class Square(Shape):
+    def __init__(self, color, is_filled, width):
+        super().__init__(color, is_filled)
+        self.width = width
+
+
+class Triangle(Shape):
+    def __init__(self, color, is_filled, width, height):
+        super().__init__(color, is_filled)
+        self.width = width
+        self.height = height
+
+circle = Circle("red", True, 5)
+square = Square("blue", False, 6)
+triangle = Triangle("yellow", True, 7, 8)
+
+print(circle.color, circle.is_filled, circle.radius)
+print(square.color, square.is_filled, square.width)
+print(triangle.describe())
