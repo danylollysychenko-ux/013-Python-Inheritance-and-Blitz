@@ -28,7 +28,6 @@ class Square(Shape):
     def describe(self):
         return super().describe() + f" with an area of {self.width * self.width}"
 
-
 class Triangle(Shape):
     def __init__(self, color, is_filled, width, height):
         super().__init__(color, is_filled)
@@ -39,6 +38,7 @@ class Triangle(Shape):
 circle = Circle("red", True, 5)
 square = Square("blue", False, 6)
 triangle = Triangle("yellow", True, 7, 8)
+
 
 print(circle.color, circle.is_filled, circle.radius)
 print(square.color, square.is_filled, square.width)
